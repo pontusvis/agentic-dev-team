@@ -1,0 +1,26 @@
+# Cursor Rules — Agentiskt Utvecklingsteam
+
+## Projektkontext
+Du hjälper till att bygga ett agentiskt mjukvaruutvecklingssystem. Systemet orkestrerar Claude Code-agenter som självständigt löser GitHub Issues och öppnar PRs.
+
+## Kodstil
+- TypeScript strict mode alltid
+- Functional patterns, minimal state
+- Explicit typer — inga `any`
+- Conventional Commits
+
+## Arkitekturprinciper
+- IssueProvider-interface abstraktion — orchestratorn pratar aldrig direkt med Jira/GitHub
+- Varje agent-körning är stateless (Cloud Run Job)
+- Secrets hanteras alltid via Google Secret Manager, aldrig hårdkodade
+- Human gate innan merge — agenter öppnar PR, aldrig auto-merge
+
+## Testning
+- Vitest för unit-tester
+- Varje ny funktion kräver tester
+- `npm test` måste passera utan exceptions
+
+## Filer att alltid läsa först
+- `AGENT.md` — hur agenter ska bete sig
+- `docs/roadmap.md` — aktuell fas och backlog
+- `docs/research/peer-reviewed.md` — viktiga kontraindikationer
